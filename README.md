@@ -1,26 +1,29 @@
-# 온샘터 AI & Local Context API
+# Agent Harness Lab
 
-신뢰성 있는 AI Agent 기반 개발 환경을 구축하고, 이를 활용해 지역 맞춤형 교안 서비스(온샘터 AI)와 재사용 가능한 지역·공간 데이터 API(Local Context API)를 개발하는 프로젝트이다.
+AI 코딩 Agent에게 주는 개발 환경(하네스)이 장기 개발의 신뢰성과 효율에 어떤 차이를 만드는지 측정하는 실험 저장소이다. 실험 대상은 온샘터 서비스 개발이며, 별도 저장소 `onsaemteo-experiment`에서 진행한다.
 
-- 현재 상태: **Phase 0 — 설계** (코드 없음, 설계 문서 Human 검토 중)
+- 현재 상태: **Phase 1 — 실험 설계** (코드 없음)
+- 실험군: A Baseline, B Markdown, C Memory, D Validation, E Review, F Harness. 각 실험군은 앞 실험군에 구성 요소 하나를 더한다.
 
-## 문서 안내
+> 이 저장소의 `docs/`, `experiment/scenarios/`, `evaluator/`는 실험 관리자용이다. 실험군 Agent의 작업 공간에 넣지 않는다.
+
+## 문서
 
 | 문서 | 내용 |
 |---|---|
-| [project.md](project.md) | 목적, 문제 정의, 요구사항, 범위, 완료 기준 |
-| [architecture.md](architecture.md) | 서비스 경계, 의존성, 데이터 흐름, 저장소 구조 |
-| [design.md](design.md) | 기능·파이프라인·Agent Workflow·MCP Memory 상세 설계, 구현 순서 |
-| [schema.md](schema.md) | 세 DB(onsaemteo, localcontext, memory)의 스키마와 변경 정책 |
-| [api.md](api.md) | Protobuf/HTTP 계약, 오류·페이지네이션·버전 정책, MCP 도구 명세 |
-| [glossary.md](glossary.md) | 표준 용어와 코드명 |
-| [AGENTS.md](AGENTS.md) | AI Agent 필수 규칙 |
-| [testing.md](testing.md) | Quality Gate, 테스트 계층, 수용 테스트 운영 |
-| [docs/adr/](docs/adr/) | 기술 결정 기록. 0003–0010 Accepted, 0001–0002 Proposed |
-| [docs/experiments/protocol.md](docs/experiments/protocol.md) | MD 기반 vs MCP·검증 환경 비교 실험 설계 |
-| [docs/experiments/tunables.md](docs/experiments/tunables.md) | 실험으로 조정할 설정값과 변경 이력 |
-| [troubleshooting.md](troubleshooting.md) | 검증된 문제 해결 기록 |
+| [docs/PROJECT.md](docs/PROJECT.md) | 목적, 연구 질문, 범위 |
+| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Harness·실험 시스템 요구사항, 실험 대상 서비스 요구사항 |
+| [docs/EXPERIMENT.md](docs/EXPERIMENT.md) | 실험군, 가설, 통제 변수, 실패·복구 정책, 조정 가능 설정값 |
+| [docs/EVALUATION.md](docs/EVALUATION.md) | 평가 지표, 성공 판정, Task별 Hidden Test 조건 |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 시스템 구조, 격리, 실행 기록 |
+| [docs/PLAN.md](docs/PLAN.md) | 개발 순서와 진행 상태 |
+| [docs/adr/](docs/adr/) | 기술 결정 기록 |
+| [experiment/scenarios/](experiment/scenarios/) | 본 실험 20개, 파일럿 5개 Task 프롬프트 |
 
-## 실행 방법
+## 실행
 
-저장소 골격(Phase 0 2단계) 이후 작성한다.
+Phase 8 이후 작성한다. 예정된 CLI:
+
+```bash
+python experiment/runner.py --groups all --scenario full --repeat 3
+```
